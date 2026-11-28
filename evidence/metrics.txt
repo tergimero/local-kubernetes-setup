@@ -1,0 +1,8 @@
+NAME                               CPU(cores)   MEMORY(bytes)   
+load-generator                     526m         1Mi             
+load-generator-2                   584m         1Mi             
+load-generator-3                   503m         1Mi             
+nginx-deployment-558449c75-8vk6p   33m          5Mi             
+nginx-deployment-558449c75-hkmsk   31m          4Mi             
+nginx-deployment-558449c75-rwmf9   39m          5Mi             
+nginx-deployment-558449c75-zp94j   49m          4Mi             

@@ -68,3 +68,46 @@ Screenshots are stored in the screenshots directory.
 Successfully configured a local Kubernetes cluster,
 deployed applications, configured networking, inspected
 resources and resolved container deployment errors.
+
+## Advanced Kubernetes Configuration
+
+### Namespace Isolation
+Application resources are deployed in the devops-app namespace.
+
+### Configuration Management
+- ConfigMap: nginx-config
+- Secret: nginx-secret (demonstration credentials only)
+- Environment variables injected using envFrom.
+
+### Health Checks
+- HTTP liveness probe on port 80.
+- HTTP readiness probe on port 80.
+
+### Horizontal Pod Autoscaler
+- Minimum replicas: 3
+- Maximum replicas: 6
+- Target CPU utilisation: 50%
+- Load testing successfully increased replicas from 3 to 4.
+- CPU utilisation reached 56% during testing.
+
+### Observability
+Metrics Server provides CPU and memory monitoring.
+
+Evidence files:
+- evidence/resources.txt
+- evidence/hpa.txt
+- evidence/metrics.txt
+- evidence/pod-logs.txt
+
+### Verification Commands
+- kubectl get all -n devops-app
+- kubectl get configmaps,secrets -n devops-app
+- kubectl get hpa -n devops-app
+- kubectl top pods -n devops-app
+- kubectl logs -n devops-app -l app=nginx
+
+### Security Considerations
+Secrets contain demonstration credentials only.
+Metrics Server uses insecure kubelet TLS for local testing only.
+Namespaces provide logical separation, not complete network isolation.
+
